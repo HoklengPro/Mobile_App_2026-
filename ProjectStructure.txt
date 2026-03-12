@@ -1,0 +1,28 @@
+Lab02 – Intro. to Flutter & Dart
+Fundamentals
+Exercise 1 — Dart Fundamentals Practice
+Open DartPad (dartpad.dev) and write a Dart program that:
+• Declares a Student class with name (String), gpa (double?), and year (int)
+• Includes a named constructor Student.unknown() that sets name to 'Unknown' and
+year to 1
+• Has a method status() that returns 'GPA: X' or 'GPA: Not Available' using nullaware operators
+• Create 3 student instances and print their status
+Exercise 2 — Collections & Functions
+Write a Dart function that takes a List<int> and returns a Map<String, int> with
+keys 'sum', 'min', 'max'. Use arrow functions where appropriate.
+Exercise 3 — Async Practice
+Write an async Dart function fetchGrades() that:
+• Simulates a 2-second network delay using Future.delayed
+• Returns a List<int> of grades: [85, 92, 78, 95, 88]
+• Call it from main() using async/await and print the average grade
+• Wrap the call in try/catch
+Exercise 4 — Student Profile App
+Create a Flutter project named week2_profile that displays a StudentCard widget (from the
+lecture example). Customize it with your own name, major, and year. Add a favorite toggle button
+using StatefulWidget.
+Exercise 5 — Project Structure
+Refactor your week2_profile project to follow the recommended folder structure:
+• Move StudentCard into lib/widgets/student_card.dart
+• Create a lib/screens/home_screen.dart for the main page
+• Keep lib/main.dart minimal — only runApp() and MaterialApp
+• Verify the app runs correctly after the refactor

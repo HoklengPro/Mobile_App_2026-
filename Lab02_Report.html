@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab 02 Report</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+    h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+    h2 { color: #2980b9; margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    .info { text-align: center; margin-bottom: 30px; color: #555; }
+    pre { background: #f4f4f4; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 14px; border: 1px solid #ddd; }
+    code { font-family: 'Fira Code', 'Consolas', monospace; }
+    .output { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 14px; }
+    img { max-width: 100%; border: 1px solid #ccc; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .screenshot-label { text-align: center; font-style: italic; color: #777; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 15px; text-align: left; }
+    th { background: #3498db; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .check { color: #27ae60; font-weight: bold; }
+    hr { border: none; border-top: 2px solid #eee; margin: 30px 0; }
+    .folder-structure { background: #f8f9fa; padding: 15px; border-radius: 8px; font-family: monospace; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+<h1>Lab 02 Report – Introduction to Flutter & Dart Fundamentals</h1>
+<div class="info">
+  <strong>Name:</strong> CHHEANG Hokleng<br>
+  <strong>Subject:</strong> Introduction Mobile Application Development<br>
+  <strong>ID:</strong> e20220695<br>
+  <strong>Group:</strong> I4-GIC-C<br>
+  <strong>Lecturer:</strong> LY Music<br>
+  <strong>Academic Year:</strong> 2025–2026
+
+</div>
+
+<hr>
+
+<!-- ==================== Exercise 1 ==================== -->
+<h2>Exercise 1 — Dart Fundamentals Practice</h2>
+
+<p><strong>Objective:</strong> Write a Dart program that declares a <code>Student</code> class with <code>name</code> (String), <code>gpa</code> (double?), and <code>year</code> (int). Includes a named constructor <code>Student.unknown()</code>, a <code>status()</code> method using null-aware operators, and creates 3 student instances.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code>class Student {
+  String name;
+  double? gpa;
+  int year;
+
+  Student(this.name, this.gpa, this.year);
+
+  Student.unknown()
+      : name = 'Unknown',
+        gpa = null,
+        year = 1;
+
+  String status() => 'GPA: ${gpa?.toString() ?? 'Not Available'}';
+}
+
+void main() {
+  var s1 = Student('Alice', 3.8, 2);
+  var s2 = Student('Bob', null, 3);
+  var s3 = Student.unknown();
+
+  print('${s1.name} (Year ${s1.year}) - ${s1.status()}');
+  print('${s2.name} (Year ${s2.year}) - ${s2.status()}');
+  print('${s3.name} (Year ${s3.year}) - ${s3.status()}');
+}</code></pre>
+
+<p><strong>Output:</strong></p>
+<div class="output">
+Alice (Year 2) - GPA: 3.8<br>
+Bob (Year 3) - GPA: Not Available<br>
+Unknown (Year 1) - GPA: Not Available
+</div>
+
+<p><strong>Screenshot (DartPad - Code):</strong></p>
+<img src="images/Screenshot 2026-03-12 at 10.25.47 in the morning.png" alt="Exercise 1-3 Code in DartPad">
+<p class="screenshot-label">Figure 1: Exercise 1–3 code in DartPad</p>
+
+<hr>
+
+<!-- ==================== Exercise 2 ==================== -->
+<h2>Exercise 2 — Collections & Functions</h2>
+
+<p><strong>Objective:</strong> Write a Dart function that takes a <code>List&lt;int&gt;</code> and returns a <code>Map&lt;String, int&gt;</code> with keys <code>'sum'</code>, <code>'min'</code>, <code>'max'</code>. Use arrow functions where appropriate.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code>Map&lt;String, int&gt; summarize(List&lt;int&gt; numbers) => {
+      'sum': numbers.reduce((a, b) => a + b),
+      'min': numbers.reduce((a, b) => a &lt; b ? a : b),
+      'max': numbers.reduce((a, b) => a &gt; b ? a : b),
+    };
+
+void main() {
+  var numbers = [10, 25, 3, 47, 18];
+  var result = summarize(numbers);
+
+  print('Numbers: $numbers');
+  print('Sum: ${result['sum']}');
+  print('Min: ${result['min']}');
+  print('Max: ${result['max']}');
+}</code></pre>
+
+<p><strong>Output:</strong></p>
+<div class="output">
+Numbers: [10, 25, 3, 47, 18]<br>
+Sum: 103<br>
+Min: 3<br>
+Max: 47
+</div>
+
+<hr>
+
+<!-- ==================== Exercise 3 ==================== -->
+<h2>Exercise 3 — Async Practice</h2>
+
+<p><strong>Objective:</strong> Write an async Dart function <code>fetchGrades()</code> that simulates a 2-second network delay, returns a list of grades, and prints the average grade using async/await with try/catch.</p>
+
+<p><strong>Code:</strong></p>
+<pre><code>Future&lt;List&lt;int&gt;&gt; fetchGrades() async {
+  await Future.delayed(Duration(seconds: 2));
+  return [85, 92, 78, 95, 88];
+}
+
+void main() async {
+  try {
+    print('Fetching grades...');
+    var grades = await fetchGrades();
+    var average = grades.reduce((a, b) => a + b) / grades.length;
+
+    print('Grades: $grades');
+    print('Average: ${average.toStringAsFixed(1)}');
+  } catch (e) {
+    print('Error fetching grades: $e');
+  }
+}</code></pre>
+
+<p><strong>Output:</strong></p>
+<div class="output">
+Fetching grades...<br>
+Grades: [85, 92, 78, 95, 88]<br>
+Average: 87.6
+</div>
+
+<p><strong>Screenshot (DartPad - Output for Exercise 1–3):</strong></p>
+<img src="images/Screenshot 2026-03-12 at 10.27.15 in the morning.png" alt="Exercise 1-3 Output in DartPad">
+<p class="screenshot-label">Figure 2: Exercise 1–3 console output in DartPad</p>
+
+<hr>
+
+<!-- ==================== Exercise 4 ==================== -->
+<h2>Exercise 4 — Student Profile App</h2>
+
+<p><strong>Objective:</strong> Create a Flutter project named <code>week2_profile</code> that displays a <code>StudentCard</code> widget customized with own name, major, and year. Add a favorite toggle button using <code>StatefulWidget</code>.</p>
+
+<p><strong>Implementation:</strong></p>
+<ul>
+  <li><code>StudentCard</code> is a <code>StatefulWidget</code> with a favorite toggle (<code>IconButton</code> with heart icon)</li>
+  <li>Displays a <code>CircleAvatar</code> with the first letter of the student's name</li>
+  <li>Shows name: <strong>Chheang Hokleng</strong>, major: <strong>Computer Science</strong>, year: <strong>4</strong></li>
+  <li>The heart icon toggles between filled (red) and outlined (grey) on tap</li>
+</ul>
+
+<p><strong>Screenshot (HomeScreen + App running on emulator):</strong></p>
+<img src="images/Screenshot 2026-03-12 at 10.36.47 in the morning.png" alt="Exercise 4 - HomeScreen">
+<p class="screenshot-label">Figure 3: HomeScreen code with StudentCard displayed on Android emulator</p>
+
+<p><strong>Screenshot (StudentCard StatefulWidget code):</strong></p>
+<img src="images/Screenshot 2026-03-12 at 10.38.06 in the morning.png" alt="Exercise 4 - StudentCard Widget">
+<p class="screenshot-label">Figure 4: StudentCard StatefulWidget code with favorite toggle</p>
+
+<hr>
+
+<!-- ==================== Exercise 5 ==================== -->
+<h2>Exercise 5 — Project Structure</h2>
+
+<p><strong>Objective:</strong> Refactor the <code>week2_profile</code> project to follow the recommended folder structure.</p>
+
+<p><strong>Folder Structure:</strong></p>
+<div class="folder-structure">
+week2_profile/<br>
+└── lib/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── main.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Minimal (only runApp + MaterialApp)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── screens/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── home_screen.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← Main page with Scaffold & AppBar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── widgets/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── student_card.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← StudentCard StatefulWidget
+</div>
+
+<p><strong>main.dart — Minimal entry point:</strong></p>
+<pre><code>import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Week2 Profile',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}</code></pre>
+
+<p><strong>Screenshot (Full project structure + running app):</strong></p>
+<img src="images/Screenshot 2026-03-12 at 10.40.57 in the morning.png" alt="Exercise 5 - Project Structure">
+<p class="screenshot-label">Figure 5: Refactored project structure with app running on emulator</p>
+
+<hr>
+
+
+
+
+</body>
+</html>

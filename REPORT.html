@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 01 Report — Flutter Week 1</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+    h1 { border-bottom: 2px solid #0175C2; padding-bottom: 10px; }
+    h2 { color: #0175C2; margin-top: 40px; }
+    hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+    img { max-width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 10px 0; }
+    pre { background: #f6f8fa; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: none; padding: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #0175C2; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+  </style>
+</head>
+<body>
+
+<div style="text-align: center;">
+  <h1>Lab 01 Report — Flutter Week 1: Getting Started</h1>
+  <p>
+    <strong>Name:</strong> CHHEANG Hokleng<br>
+    <strong>Subject:</strong> Introduction Mobile Application Development<br>
+    <strong>ID:</strong> e20220695<br>
+    <strong>Group:</strong> I4-GIC-C<br>
+    <strong>Lecturer:</strong> Mr.Hok Tin<br>
+    <strong>Academic Year:</strong> 2025–2026<br>
+    <strong>GitHub:</strong> <a href="https://github.com/HoklengPro/Mobile_App_2026.git">https://github.com/HoklengPro/Mobile_App_2026</a>
+  </p>
+</div>
+
+<hr>
+
+<h2>Exercise 1 — Environment Validation</h2>
+
+<p><strong>Objective:</strong> Run <code>flutter doctor</code> and verify the Flutter development environment.</p>
+
+<p><strong>Steps Taken:</strong></p>
+<ol>
+  <li>I ran <code>flutter doctor</code>.</li>
+  <li>The output showed all major checks passing (Flutter SDK, Android toolchain, Android Studio).</li>
+  <li>A warning appeared regarding <strong>missing CocoaPods</strong> for iOS development. This is expected on a macOS setup where iOS pod dependencies haven't been installed yet.</li>
+    <li>I was missing download simulator ios because I  have no space anymore for my computer.</li>
+  <li>The environment was confirmed as functional for Android development.</li>
+</ol>
+
+<p><strong>Screenshot:</strong></p>
+<img src="images/screenshot-11-14-52.png" alt="Flutter Doctor Output">
+
+<hr>
+
+<h2>Exercise 2 — First Project</h2>
+
+<p><strong>Objective:</strong> Create a Flutter project and run it on an emulator.</p>
+
+<p><strong>Steps Taken:</strong></p>
+<ol>
+  <li>Created a new Flutter project named <code>untitled</code> (lab01) using Android Studio.</li>
+  <li>Launched the <strong>Pixel 9 Pro XL API 34</strong> Android emulator.</li>
+  <li>Ran the project on the emulator and confirmed the default Flutter counter app loaded successfully.</li>
+</ol>
+
+<p><strong>Screenshot:</strong></p>
+<img src="images/screenshot-11-16-52.png" alt="Default App Running on Emulator">
+
+<hr>
+
+<h2>Exercise 3 — Customize the Home Screen</h2>
+
+<p><strong>Objective:</strong> Modify <code>main.dart</code> to customize the AppBar title, body text, and theme color.</p>
+
+<p><strong>Changes Made:</strong></p>
+<ul>
+  <li>Changed the <code>AppBar</code> title to <strong>"CHHEANG HOKLENG"</strong> (line 34 in <code>main.dart</code>).</li>
+  <li>Changed the <code>seedColor</code> in the theme from <code>Colors.deepPurple</code> to <strong><code>Colors.green</code></strong> (line 31).</li>
+  <li>Used <strong>Hot Reload</strong> to apply each change instantly without restarting the app.</li>
+</ul>
+
+<p><strong>Code Snippet:</strong></p>
+<pre><code>colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+...
+home: const MyHomePage(title: 'CHHEANG HOKLENG'),</code></pre>
+
+<p><strong>Screenshot:</strong></p>
+<img src="images/screenshot-11-17-14.png" alt="Customized Home Screen">
+
+<hr>
+
+<h2>Exercise 4 — Explore pubspec.yaml</h2>
+
+<p><strong>Objective:</strong> Understand <code>pubspec.yaml</code> structure and add a dependency.</p>
+
+<p><strong>Findings:</strong></p>
+<ul>
+  <li><strong>App name</strong> is declared at line 1: <code>name: untitled</code></li>
+  <li><strong>App version</strong> is declared at line 19: <code>version: 1.0.0+1</code></li>
+  <li>Added the <code>http</code> package as a dependency:</li>
+</ul>
+
+<pre><code>dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.0       # Added HTTP package</code></pre>
+
+<p>Ran <code>flutter pub get</code> successfully — no errors were encountered.</p>
+
+<p><strong>Screenshot:</strong></p>
+<img src="images/screenshot-11-19-29.png" alt="pubspec.yaml with http dependency">
+
+<hr>
+
+<h2>Exercise 5 — Widget Exploration</h2>
+
+<p><strong>Objective:</strong> Replace the default body content with a custom <code>Column</code> layout.</p>
+
+<p><strong>Changes Made:</strong></p>
+<p>Replaced the default counter body with a <code>Column</code> widget containing:</p>
+<ul>
+  <li>A <strong>Flutter Dash icon</strong> (<code>Icons.flutter_dash</code>, size 80, blue)</li>
+  <li>A <strong>SizedBox</strong> for vertical spacing (16px)</li>
+  <li>Bold text: <strong>"Flutter is awesome!"</strong> (fontSize 20)</li>
+  <li>Grey subtitle: <strong>"Week 1 — Getting Started"</strong></li>
+</ul>
+
+<p><strong>Code Snippet:</strong></p>
+<pre><code>body: Center(
+  child: Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      const Icon(Icons.flutter_dash, size: 80, color: Colors.blue),
+      const SizedBox(height: 16),
+      const Text('Flutter is awesome!',
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+      const Text('Week 1 — Getting Started',
+          style: TextStyle(color: Colors.grey)),
+    ],
+  ),
+),</code></pre>
+
+<p><strong>Screenshot:</strong></p>
+<img src="images/screenshot-11-17-36.png" alt="Widget Exploration — Final Layout">
+<img src="images/screenshot-11-18-12.png" alt="Code Details">
+
+<hr>
+
+
+</body>
+</html>
